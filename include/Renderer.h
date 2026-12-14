@@ -21,7 +21,7 @@ class Renderer{
 
         std::unique_ptr<Shader> m_shader;
        // GLunit m_program = 0;
-        GLuint m_gradVAO{}, m_gridVBO{};
+        GLuint m_gridVAO{}, m_gridVBO{};
         GLuint m_axesVAO{}, m_axesVBO{};
         GLsizei m_gridVertexCount{};
         GLsizei m_axesVertexCount{};

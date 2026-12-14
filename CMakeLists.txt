@@ -8,7 +8,7 @@ find_package(glfw3 CONFIG REQUIRED)
 Find_package(glm CONFIG REQUIRED)
 Find_package(glad CONFIG REQUIRED)
 
-add_executable(JellyFish src/main.cpp)
+add_executable(JellyFish src/main.cpp src/Renderer.cpp src/Shader.cpp src/Camera.cpp)
 
 target_include_directories(JellyFish PRIVATE include)
 

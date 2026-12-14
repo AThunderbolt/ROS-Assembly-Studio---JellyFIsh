@@ -1,0 +1,40 @@
+This is not necessarily Day 4,
+
+Since Nov 19th, I had to allocate more time towards school since the end of the Fall quarter was approaching and I needed to prepare for finals. During those weeks, I stopped staying up late programming and shifted my schedule to fit 10 hours of tutoring and 5 extra hours of studying for my courses each week.
+
+However, on Nov 18, I left off implementing the header files for the many needed entities, paving the way for the goal of having a 3D grid.
+
+But throughout this "down time," I tried to squeeze implementations "here and there" and got Renderer.cpp and Shader.cpp done. Also, I updated the camera architecture after realizing each core function of the camera should have its own class.
+
+Issue faced here: My 3D grid wasn't displaying, despite how many changes and "fixes" were done to the drawing functions of the grid.
+
+On Dec 13, I finished finals and officially began winter break. So I began working more, dissecting where I left off.
+
+What I did:
+Individually tested the Renderer.cpp and Shader.cpp functions to figure out why the grid was not being displayed.
+Collected data from Renderer::Init() and DrawGrid(), showing that all functions were working properly and that there should be a 3D grid.
+Narrowed the problem down to the camera and changed the positions, ensuring it was aligned with the grid.
+Checked if main.cpp was properly calling these entities.
+The Fix:
+
+The issue may have been this line in main.cpp:
+
+// glClear(GL_COLOR_BUFFER_BIT);
+
+because after changing it to:
+
+glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // finally lets us view the grid
+
+I was pleased to be greeted with a window containing a functional 3D grid.
+
+Details of the Fix:
+
+The renderer, shader, camera, grid generation, and drawing functions were all working properly. The issue was that only the color buffer was being cleared each frame. After clearing both the color buffer and the depth buffer, the grid and coordinate axes became visible as intended.
+
+Next Objective:
+Implement proper camera movement.
+Add orbit and zoom controls.
+Continue refining the camera architecture.
+Render additional primitives and test object placement.
+Begin building the assembly-room functionality on top of the grid system.
+Move toward placing entities in the world rather than only rendering the workspace.

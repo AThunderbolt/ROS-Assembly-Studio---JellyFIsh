@@ -2,7 +2,7 @@
 #include "Shader.h"
 
 #include <vector>
-
+#include <iostream>
 namespace {
 
 const int   GRID_HALF_EXTENT = 20;
@@ -100,11 +100,14 @@ bool Renderer::Init() {
     auto gridVerts = BuildGridVertices();
     m_gridVertexCount = static_cast<GLsizei>(gridVerts.size());
     UploadLines(gridVerts, m_gridVAO, m_gridVBO);
-
+        /// TEST !!! --Not working
+        std::cout << "Grid Vertices: " << m_gridVertexCount<< std::endl; //
+        //
     auto axesVerts = BuildAxesVertices();
     m_axesVertexCount = static_cast<GLsizei>(axesVerts.size());
     UploadLines(axesVerts, m_axesVAO, m_axesVBO);
-
+    // TEST !!! --not working
+    std::cout<< "Axis Vertices: " << m_axesVertexCount << std::endl;
     glEnable(GL_DEPTH_TEST);
     return true;
 }
@@ -124,10 +127,14 @@ void Renderer::Shutdown() {
 void Renderer::DrawGrid(const glm::mat4& viewProj) {
     m_shader->Bind();
     m_shader->SetMat4("uViewProj", viewProj);
-    
+    // TEST -Works
+    //std::cout << m_gridVertexCount << std::endl; //insure if render is actuatlly rending frames
+    //
     glBindVertexArray(m_gridVAO);
     glDrawArrays(GL_LINES, 0, m_gridVertexCount);
     glBindVertexArray(0);
+    // TEST -Works
+   // std::cout << "DrawGrid\n";
 }
 
 void Renderer::DrawAxes(const glm::mat4& viewProj) {

@@ -20,7 +20,7 @@ JellyFish/
 
 
 Quick paste: for newer people 
- recompile and debug-- cmake --build . --config Debug
- Running an exe-- dir -Recurse *.exe
+ recompile and debug: cmake --build . --config Debug
+ Running an exe: dir -Recurse *.exe
  Executable--  .\Debug\JellyFish.exe or .\x64\Debug\JellyFish.exe
  Reconfiger-- cmake . -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
