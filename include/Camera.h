@@ -4,17 +4,28 @@
     // this class is responsible for camera position, rotation, and zoom;
 class Camera{
     private:
+        glm::vec3 target;
+
+        float distance;
+        float yaw;
+        float pitch;
         
-    glm::vec3 position;
-    glm::vec3 target;
+    // glm::vec3 position;
+    // glm::vec3 target;
 
     public:
         Camera();
         glm::mat4 GetViewMatrix() const;
+
+        void Rotate(float dx, float dy);
+        void Zoom(float amount);
+        glm::vec3 GetPosition()const;
+        // void MoveForward(float amount);
+        // void MoveRight(float amount);
 };
 
 
-
+  
 
 
 

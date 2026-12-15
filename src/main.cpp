@@ -5,11 +5,13 @@
 #include "Scene.h"
 #include "Camera.h"
 #include "Renderer.h"
+#include "CameraInput.h"
 
 int main(){
 
     Scene scene;
     Camera camera;
+    CameraInput cameraInput;
     Renderer renderer;
 
     if(!glfwInit()){
@@ -29,6 +31,9 @@ int main(){
     if(!renderer.Init()){return -1;}
     
     while(!glfwWindowShouldClose(window)){
+        //////////////////camerainput 
+        cameraInput.Update(window, camera);
+      //
         glClearColor(0.1,0.1f,0.15f,1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // finally lets us view the grid
         //glClear(GL_COLOR_BUFFER_BIT);

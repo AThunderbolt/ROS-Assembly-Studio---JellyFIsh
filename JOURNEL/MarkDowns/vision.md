@@ -5,18 +5,19 @@ Architecture:
 
 main ├─ Scene ├─ Camera ├─ Renderer └─ Shader
 
-Current Milestone: Render 3D grid and XYZ axes.
-
-Future: Orbit camera Robot parts Xacro exporter
+ Milestone: Render 3D grid and XYZ axes. -- milestone completed on 12/14/26 ~12AM
+ milestone: Oribtal Camera-- completed 12/14/26~11pm
+ next milestone: GUI's featuring settings/menu/menu-properties/import/export-files.
+Future:  Robot parts Xacro exporter
 
 
 _______________------future directories
 JellyFish/
 ├── Future/
 │   ├── roadmap.md
-│   ├── architecture.md -- currently remodeding 
+│   ├── architecture.md -- well devloped
 │   ├── journal.md
-│   └── known_issues.md --none at the mommet, everything compiles and 0 bugs as of 11/18/26 - 1pm --- 1 issue as of 11/19 ~1am: minor is shader.cpp not defining cause compile issue but im impementing some fix to shader.cpp then will commit.
+│   └── known_issues.md --none at the mommet, everything compiles and 0 bugs as of 12/14/26
 
 
 Quick paste: for newer people 

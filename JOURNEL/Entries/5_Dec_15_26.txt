@@ -1,0 +1,61 @@
+Today, I made edits to the camera architecture to support an orbital camera.
+
+Many milestones have been completed, and these achievements are coming quicker as I learn more about OpenGL.
+            |
+    Controls:
+    A, D = Rotate
+
+    W, S = Zoom
+
+    Right Click + Drag = Pitch/Yaw
+
+ROS2 Assembly Studio vsion
+
+├── Viewport
+│   ├── Grid - Done
+│   ├── Axes - Done
+│   └── Robot
+│   └── GUI- Next
+├── Hierarchy Panel
+│   ├── BaseLink
+│   ├── Wheel_L
+│   └── Lidar/Senor lib
+│
+├── Properties Panel
+│   ├── Position
+│   ├── Rotation
+│   ├── Scale
+│   └── Joint Settings
+│   └── mass properties
+├── Preset Library
+│   ├── Wheels
+│   ├── Sensors
+│   ├── Chassis
+│   └── Motors
+│
+└── Export
+    └── Xacro
+
+
+    Next Goal: 
+Implement the first object-rendering and GUI systems.
+
+The viewport and camera systems are now functional, meaning the project has successfully transitioned from engine infrastructure to editor development.
+
+The next objective is to introduce an actual user interface and begin rendering robot components inside the workspace.
+
+Grid + Camera
+        ↓
+GUI --->next GOAL
+        ↓
+Cube Primitive
+        ↓
+Selectable Object
+        ↓
+Robot Components
+        ↓
+Hierarchy Panel
+        ↓
+Properties Panel
+        ↓
+Xacro Export
