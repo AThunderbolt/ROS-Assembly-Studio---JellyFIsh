@@ -8,8 +8,8 @@ find_package(glfw3 CONFIG REQUIRED)
 Find_package(glm CONFIG REQUIRED)
 Find_package(glad CONFIG REQUIRED)
 
-add_executable(JellyFish src/main.cpp src/Renderer.cpp src/Shader.cpp src/Camera.cpp src/CameraInput.cpp)
+add_executable(JellyFish src/core/main.cpp src/rendering/Renderer.cpp src/rendering/Shader.cpp src/core/Camera.cpp src/core/CameraInput.cpp)
 
-target_include_directories(JellyFish PRIVATE include)
+target_include_directories(JellyFish PRIVATE include include/core include/rendering include/ui)
 
 target_link_libraries(JellyFish PRIVATE glfw glm::glm glad::glad)

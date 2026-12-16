@@ -11,16 +11,24 @@ main ├─ Scene ├─ Camera ├─ Renderer └─ Shader
 Future:  Robot parts Xacro exporter
 
 
+
 _______________------future directories
 JellyFish/
 ├── Future/
 │   ├── roadmap.md
 │   ├── architecture.md -- well devloped
-│   ├── journal.md
+│   ├── journal.md --done
 │   └── known_issues.md --none at the mommet, everything compiles and 0 bugs as of 12/14/26
+│   └── currently working on designing the ui folders- then file out  there corresponding.cpp files-then change the hard coded values to variables from ui folders--then connect all of the .h to main and other .cpp 
+
+future rendering classes {Mesh, Material, Texture, RenderPass}
 
 
-Quick paste: for newer people 
+
+
+
+
+Quick paste:
  recompile and debug: cmake --build . --config Debug
  Running an exe: dir -Recurse *.exe
  Executable--  .\Debug\JellyFish.exe or .\x64\Debug\JellyFish.exe
