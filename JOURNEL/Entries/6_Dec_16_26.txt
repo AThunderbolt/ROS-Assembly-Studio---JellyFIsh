@@ -1,0 +1,118 @@
+During this development period, I focused on planning and implementing the graphical user interface (GUI) for JellyFish.
+
+After successfully developing the 3D workspace, grid, coordinate axes, and orbital camera controls, the next objective was to begin transforming JellyFish into an interactive ROS2 assembly environment.
+
+However, I was unable to dedicate as much time to GUI development because I was traveling for business. Despite my limited availability, I continued making small increments of progress during the free time I had.
+
+1. Planning the UI Architecture
+
+I began by planning how the GUI would be organized and how users would interact with the different features of JellyFish.
+
+The planned interface consists of several components:
+
+-MenuBar: Provides access to file operations, settings, and editor functions.
+-HierarchyPanel: Displays the parts and entities within the assembly environment.
+-PropertiesPanel: Allows users to modify the properties of selected parts.
+-FilePanel: Handles saving, importing, and exporting project files.
+-EditorSettings: Stores configurable values such as camera sensitivity, background colors, and grid visibility.
+-EditorState: Manages the current state of the editor, including selected entities and visible panels.
+--i do plan on adding more
+I also reorganized the project into separate directories to improve maintainability as the project expands.
+
+2. Choosing a GUI Framework
+
+Before implementing the interface, I considered which GUI framework would best support the project's requirements.
+
+One of the main priorities was maintaining compatibility with both Windows and Ubuntu Linux, especially because JellyFish is intended for ROS2 development.
+
+I ultimately decided to use Dear ImGui.
+
+The reasoning behind this decision included:
+
+-Compatibility with the existing OpenGL renderer.
+-Support for Windows and Linux.
+-Ability to create interactive editor panels.
+-Support for future docking layouts.
+-Integration with the existing GLFW environment.
+
+The goal was to establish a GUI framework that could expand alongside JellyFish without requiring major changes to the rendering architecture.
+
+
+3. Implementing Dear ImGui
+
+After choosing Dear ImGui, I began integrating it into JellyFish.
+
+Work completed:
+
+-Created a third_party directory to organize external dependencies.
+-Downloaded the Dear ImGui source code from GitHub.
+-Added the required ImGui source files to CMakeLists.txt.
+-Added the GLFW and OpenGL3 backend implementations.
+-Updated the include directories.
+-Resolved CMake errors caused by incorrect source file locations.
+-Successfully compiled the project with Dear ImGui.
+
+This established the foundation needed to begin implementing the GUI. It was very simple and stright foward to setup, I recommend this UI if your looking for a solution of GUI that supports OpenGL,Linux, and windows.
+
+
+4. Initial GUI Testing
+
+Once Dear ImGui compiled successfully, I connected it to the existing application.
+
+I updated main.cpp to initialize Dear ImGui after the OpenGL context and renderer were initialized.
+
+I then implemented a small test window containing:
+
+ImGui::Begin("JellyFish");
+ 
+ImGui::Text("Welcome to JellyFish!");
+ImGui::Text("ROS2 Assembly Studio");
+ 
+ImGui::End();
+
+The objective was to verify that Dear ImGui could render successfully alongside the existing 3D workspace.
+
+Test Results:
+
+-Dear ImGui initialized successfully.
+-The project compiled.
+-The application launched successfully.
+-The test GUI window appeared.
+-The existing 3D rendering environment remained functional.
+
+The test was great work around understanding Dear Imgui, and land the foundation of the rest of the UI that will follow after.
+
+
+6. Current Project Status
+
+Completed:
+
+OpenGL rendering environment
+3D grid and coordinate axes
+Orbital camera and navigation controls
+Project directory reorganization
+Initial GUI architecture
+Dear ImGui integration
+Successful GUI rendering test
+
+Still in Development: because i was attending to buisness i didnt get to work on these, but on my ~3hr journey back from buisness in Vegas i will be getting the foundation of these classes done.
+
+MenuBar functionality
+HierarchyPanel functionality
+PropertiesPanel functionality
+FilePanel functionality
+EditorSettings integration
+EditorState integration
+GUI interaction with the 3D workspace
+7. Next Objectives
+
+The next objective is to begin implementing the functionality of the existing GUI classes.
+
+Development will focus on:
+
+MenuBar: Implement functional menus for navigating the editor.
+HierarchyPanel: Display scene entities and prepare for object selection.
+PropertiesPanel: Allow users to inspect and modify selected objects.
+FilePanel: Begin implementing the interface for saving, importing, and exporting.
+EditorSettings: Connect GUI controls to configurable application settings.
+EditorState: Establish communication between GUI panels and the active scene.
