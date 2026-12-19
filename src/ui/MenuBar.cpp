@@ -1,3 +1,27 @@
-#include "ui/MenuBar.h"
+#include "MenuBar.h"
+#include "imgui.h"
 
-void MenuBar::Draw(){}
+void MenuBar::Draw(){
+    if(ImGui::BeginMainMenuBar()){
+        //file
+        if(ImGui::BeginMenu("File")){
+            ImGui::MenuItem("New Project", nullptr, false, false);
+            ImGui::MenuItem("Open Project", nullptr, false, false);
+            ImGui::MenuItem("Save Project",nullptr, false, false);
+            ImGui::Separator();
+            ImGui::MenuItem("Import", nullptr, false, false);
+            ImGui::MenuItem("Export", nullptr, false, false);
+            ImGui::MenuItem("Undo", nullptr, false, false);
+            ImGui::EndMenu();
+        }
+        if(ImGui::BeginMenu("View")){
+            ImGui::MenuItem("Hierarchy", nullptr, &showHierarchy);
+            ImGui::EndMenu();
+        }
+        if(ImGui::BeginMenu("Settings")){
+            ImGui::MenuItem("Editor Settings", nullptr, &showSettings);
+            ImGui::EndMenu();
+        }
+        ImGui::EndMainMenuBar();
+    }
+}

@@ -2,5 +2,8 @@
 
 class MenuBar{
     public:
+        bool showHierarchy = true;
+        bool showProperties = true;
+        bool showSettings = false;
         void Draw();
 };

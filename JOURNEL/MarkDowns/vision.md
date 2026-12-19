@@ -5,11 +5,10 @@ Architecture:
 
 main ├─ Scene ├─ Camera ├─ Renderer └─ Shader
 
- Milestone: Render 3D grid and XYZ axes. -- milestone completed on 12/14/26 ~12AM
- milestone: Oribtal Camera-- completed 12/14/26~11pm
- next milestone: GUI's featuring settings/menu/menu-properties/import/export-files.
-Future:  Robot parts Xacro exporter
-
+ -Milestone: Render 3D grid and XYZ axes. -- milestone completed on 12/14/26 ~12AM
+ -milestone: Oribtal Camera-- completed 12/14/26~11pm
+-milestone: Foundation completed 12/16/26 (GUI's featuring settings/menu/menu-properties/import/export-files.)
+-Next Milestone: Parts implentation
 
 
 _______________------future directories
@@ -19,8 +18,29 @@ JellyFish/
 │   ├── architecture.md -- well devloped
 │   ├── journal.md --done
 │   └── known_issues.md --none at the mommet, everything compiles and 0 bugs as of 12/14/26
-│   └── currently working on designing the ui folders- then file out  there corresponding.cpp files-then change the hard coded values to variables from ui folders--then connect all of the .h to main and other .cpp 
-
+│   └──  UI.mdfinish testing and implenting the basic foundation of the UI, and editorial values are later to come.
+│   
+│  CURRENT OBJECTIVE:
+JellyFish/
+│
+├── include/
+│   ├── core/
+│   │   ├── Model.h -implented 
+│   │   └── Scene.h
+│   │
+│   └── parts/
+│       ├── Part.h  -implented  wokring on the .cpp(Now)
+│       ├── BoxPart.h -implented  -implented  wokring on the .cpp(Now)
+│       ├── CylinderPart.h   -implented  (later)
+│       ├── SpherePart.h   -implented   (later)
+│       ├── WheelPart.h   -implented    (later)
+│       ├── Face.h       -implented     (later)
+│       └── Joint.h     -implented      (later)
+│
+└── src/
+    ├── core/
+    └── parts/ now implementing 
+    
 future rendering classes {Mesh, Material, Texture, RenderPass}
 
 

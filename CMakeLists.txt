@@ -11,8 +11,14 @@ Find_package(glad CONFIG REQUIRED)
 add_executable(JellyFish src/core/main.cpp
 src/rendering/Renderer.cpp
 src/rendering/Shader.cpp
+
 src/core/Camera.cpp
 src/core/CameraInput.cpp
+src/core/Model.cpp
+
+src/parts/Part.cpp
+src/parts/BoxPart.cpp
+
 src/ui/EditorSettings.cpp
 src/ui/FilePanel.cpp
 src/ui/HierarchyPanel.cpp
@@ -31,6 +37,7 @@ target_include_directories(JellyFish PRIVATE include
 include/core 
 include/rendering 
 include/ui
+include/parts
 
 third_party/imgui
 third_party/imgui/backends
