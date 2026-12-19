@@ -1,0 +1,130 @@
+//NOTE: implemenent a coordinate system
+
+After establishing the GUI menu system, I decided to temporarily pause further GUI development.
+
+My priority shifted toward creating JellyFish's first functional robotics assembly demonstration.
+
+The objective is to allow users to:
+
+Create a new robot project.
+Add predefined geometric parts.
+Modify individual part properties.
+Visualize those changes within the 3D environment.
+Export the assembled robot as a Xacro description.
+
+This decision allows me to prioritize the core functionality of JellyFish before refining its visual appearance.
+
+
+
+
+I began designing the architecture responsible for representing individual robot components.
+
+I decided to use an abstract base class called Part, which defines properties shared by all robot components.
+
+These include:
+
+Name
+Position
+Rotation
+Color
+Mass
+Geometry-related functions
+
+Individual shapes inherit from Part and implement their own geometric calculations.
+
+I also planned a future attachment system in which each part contains predefined faces that users can select when connecting components through joints.
+
+The system will eventually support neighboring parts, parent-child relationships, and attachment locations based on configurable surface grids.
+
+This portion was heavy on Abstraction and polymorphism exactly what I learned in my CS10B class. Part.h was the pure Abstract allowing child classes to share all features of Part.h and allowing dynamic binding to take overr.
+
+
+
+
+I implemented the following classes:
+
+Part.h / Part.cpp
+
+Created the abstract base class containing shared properties and pure virtual geometry functions.
+
+BoxPart.h / BoxPart.cpp
+
+Implemented the first predefined geometric shape.
+
+The BoxPart class supports:
+
+Length
+Width
+Height
+Volume calculations
+Six predefined faces
+Automatic face-area calculations
+
+Model.h / Model.cpp
+
+Created the class responsible for representing the complete robot assembly.
+
+The Model class manages part ownership and calculates aggregate properties, including total mass and total component volume.
+
+
+During implementation, I encountered several C++ compiler errors involving:
+
+Incorrect destructor capitalization.
+Function declaration and definition conflicts.
+Undeclared types.
+Template arguments.
+Incorrect identifiers.
+Syntax errors in member function implementations.
+
+I worked through these errors individually until the project successfully compiled.
+
+
+
+
+
+
+After successfully compiling the new classes, I implemented a temporary test to verify the calculations and communication between the Part, BoxPart, and Model systems.
+
+The test created a model named Jeremy containing one rectangular box.
+
+The output was:
+
+Model: Jeremy
+Parts: 1
+Mass: 10 kg
+Volume: 256 m^3
+Grid Vertices: 160
+Axis Vertices: 6
+
+The results confirmed that the model successfully stored the part and calculated its aggregate mass and volume.
+
+The existing grid and axis rendering code also continued executing.
+
+However, the newly created box is not yet rendered within the 3D workspace.
+
+
+
+Completed:
+
+Dear ImGui integration and testing
+Functional GUI menu bar
+Panel visibility controls
+Abstract Part architecture
+BoxPart implementation
+Model container implementation
+Automatic volume calculations
+Automatic face-area calculations
+Successful runtime testing
+
+Planned:
+
+New Project functionality
+Adding parts through the GUI
+Hierarchy and Properties panel integration
+Rendering predefined parts
+Face-based attachment system
+Joint relationships
+Xacro generation and export
+
+
+The next milestone is connecting the existing robotics data structures to the graphical interface.
