@@ -77,3 +77,10 @@ GLuint Shader::CompileShader(GLenum type, const std::string& source) {
     }
     return shader;
 }
+
+void Shader::SetVec3(const std::string& name, const glm::vec3& value){
+    GLint location = glGetUniformLocation( m_programID,name.c_str());
+    if (location != -1){
+        glUniform3fv(location,1,glm::value_ptr(value));
+    }
+}

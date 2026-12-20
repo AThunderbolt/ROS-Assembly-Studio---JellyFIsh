@@ -2,10 +2,11 @@
 #include "imgui.h"
 
 void MenuBar::Draw(){
+    newProjectRequested = false;
     if(ImGui::BeginMainMenuBar()){
         //file
         if(ImGui::BeginMenu("File")){
-            ImGui::MenuItem("New Project", nullptr, false, false);
+            if (ImGui::MenuItem("New Project")){newProjectRequested = true;}
             ImGui::MenuItem("Open Project", nullptr, false, false);
             ImGui::MenuItem("Save Project",nullptr, false, false);
             ImGui::Separator();

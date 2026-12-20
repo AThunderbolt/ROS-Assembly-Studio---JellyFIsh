@@ -1,6 +1,12 @@
 #include "Renderer.h"
 #include "Shader.h"
 
+//parts stuff
+#include "Model.h"
+#include "BoxPart.h"
+///
+#include <glm/gtc/matrix_transform.hpp>
+#include <memory>
 #include <vector>
 #include <iostream>
 namespace {
@@ -22,6 +28,30 @@ void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
 }
 )";
+// part fragmnets 
+const char* PART_VERTEX_SHADER = R"(#version 330 core
+
+layout(location = 0) in vec3 aPos;
+
+uniform mat4 uViewProj;
+
+void main()
+{
+    gl_Position = uViewProj * vec4(aPos, 1.0);
+}
+)";
+
+const char* PART_FRAGMENT_SHADER = R"(#version 330 core
+
+uniform vec3 uColor;
+
+out vec4 FragColor;
+
+void main()
+{
+    FragColor = vec4(uColor, 1.0);
+}
+)";
 
 const char* FRAGMENT_SHADER_SRC = R"(#version 330 core
 in vec3 vColor;
@@ -31,7 +61,28 @@ void main() {
     FragColor = vec4(vColor, 1.0);
 }
 )";
+///parts matrix implentation
+const float CUBE_VERTICES[] = {
+    -0.5f, -0.5f, -0.5f,
+     0.5f, -0.5f, -0.5f,
+     0.5f,  0.5f, -0.5f,
+    -0.5f,  0.5f, -0.5f,
 
+    -0.5f, -0.5f,  0.5f,
+     0.5f, -0.5f,  0.5f,
+     0.5f,  0.5f,  0.5f,
+    -0.5f,  0.5f,  0.5f
+};
+
+const unsigned int CUBE_INDICES[] = {
+    0, 2, 1, 0, 3, 2,
+    4, 5, 6, 4, 6, 7,
+    0, 1, 5, 0, 5, 4,
+    3, 6, 2, 3, 7, 6,
+    1, 2, 6, 1, 6, 5,
+    0, 4, 7, 0, 7, 3
+};
+/////////
 struct Vertex {
     glm::vec3 pos;
     glm::vec3 color;
@@ -96,7 +147,28 @@ std::vector<Vertex> BuildAxesVertices() {
 
 bool Renderer::Init() {
     m_shader = std::make_unique<Shader>(VERTEX_SHADER_SRC, FRAGMENT_SHADER_SRC);
+//////////////Part implentionation to upload to GPU
+m_partShader = std::make_unique<Shader>(PART_VERTEX_SHADER, PART_FRAGMENT_SHADER);
+if(!m_shader->IsValid()||!m_partShader->IsValid()){return false;}
+glGenVertexArrays(1, &m_cubeVAO);
+glGenBuffers(1, &m_cubeVBO);
+glGenBuffers(1,&m_cubeEBO);
 
+glBindVertexArray(m_cubeVAO);
+
+glBindBuffer(GL_ARRAY_BUFFER,m_cubeVBO);
+glBufferData(GL_ARRAY_BUFFER, sizeof(CUBE_VERTICES), CUBE_VERTICES, GL_STATIC_DRAW);
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER,m_cubeEBO); //if error check here
+
+glBufferData(GL_ELEMENT_ARRAY_BUFFER,sizeof(CUBE_INDICES),CUBE_INDICES,GL_STATIC_DRAW);
+glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,3 * sizeof(float),(void*)0);
+
+glEnableVertexAttribArray(0);
+
+glBindVertexArray(0);
+
+//glBindVertexArray(0);
+////////////////////////////////
     auto gridVerts = BuildGridVertices();
     m_gridVertexCount = static_cast<GLsizei>(gridVerts.size());
     UploadLines(gridVerts, m_gridVAO, m_gridVBO);
@@ -118,6 +190,15 @@ void Renderer::Shutdown() {
     
     glDeleteVertexArrays(1, &m_axesVAO);
     glDeleteBuffers(1, &m_axesVBO);
+    ///////////////////////////////////part stuff
+    glDeleteVertexArrays(1, &m_cubeVAO);
+    glDeleteVertexArrays(1, &m_cubeVBO);
+    glDeleteBuffers(1,&m_cubeEBO);
+    m_partShader.reset();
+    m_cubeVAO = 0;
+    m_cubeVBO = 0;
+    m_cubeEBO = 0;
+    ///////////////////////////////////////
     
     m_shader.reset();
     
@@ -144,4 +225,66 @@ void Renderer::DrawAxes(const glm::mat4& viewProj) {
     glBindVertexArray(m_axesVAO);
     glDrawArrays(GL_LINES, 0, m_axesVertexCount);
     glBindVertexArray(0);
+}
+
+
+
+
+//
+void Renderer::DrawModel(const Model& model, const glm::mat4& viewProj){
+//////////////////////////////////////////////////////////////////////////////////////TESTING
+static bool printed = false;
+
+    if (!printed){
+        std::cout << "DrawModel called!\n";
+        std::cout << "Parts: " << model.GetPartCount() << '\n';
+        printed = true; 
+    }
+/////////////////////////////////////////////
+    
+    m_partShader->Bind();
+    glBindVertexArray(m_cubeVAO);
+    
+    for(const auto& part : model.GetParts()){
+        const BoxPart* box = dynamic_cast< const BoxPart*>(part.get());
+        if(!box)continue;
+////////////////////////////////////////////////////////////////////////////////////////////another test to see if box is called
+static bool boxPrinted = false;
+if (!boxPrinted){
+    std::cout << "BoxPart recognized!\n";
+    std::cout << "Dimensions: " << box->GetLength() << ", " << box->GetWidth() << ", " << box->GetHeight() << '\n';
+    boxPrinted = true;
+}
+/////////////////////////////////////////////////////////////////////
+            glm::mat4 transform{1.0f};
+            
+            transform = glm::translate(transform,box->GetPosition());
+            glm::vec3 rotation = box->GetRotation();
+
+            transform = glm::rotate(transform, rotation.x, glm::vec3(1,0,0));
+            transform = glm::rotate(transform, rotation.y, glm::vec3(0,1,0));
+            transform = glm::rotate(transform, rotation.z, glm::vec3(0,0,1));
+
+            transform = glm::scale(transform,glm::vec3(box->GetLength(),box->GetHeight(),box->GetWidth()));
+
+            glm::mat4 mvp = viewProj*transform;
+
+            m_partShader->SetMat4("uViewProj", mvp);
+
+            const glm::vec3 color = box->GetColor();
+
+            //GLint colorLocation = glGetUniformLocation( /* See note below */,"uColor");
+            m_partShader->SetVec3("uColor", color);
+            glDrawElements(GL_TRIANGLES, 36,GL_UNSIGNED_INT,nullptr);
+/////////////////////////////////////////////////////////////////////////////////////////////////////Another Test
+static bool errorPrinted = false;
+
+if (!errorPrinted){
+    GLenum error = glGetError();
+    std::cout << "OpenGL error: " << error << '\n';
+        errorPrinted = true;
+}
+////////////////////////////////////////////////
+    }
+                glBindVertexArray(0);
 }

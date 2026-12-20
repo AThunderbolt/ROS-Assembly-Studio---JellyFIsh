@@ -5,5 +5,8 @@ class MenuBar{
         bool showHierarchy = true;
         bool showProperties = true;
         bool showSettings = false;
+
+        bool newProjectRequested = false;
+        
         void Draw();
 };

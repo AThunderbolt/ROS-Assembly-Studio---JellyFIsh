@@ -2,6 +2,7 @@
 #include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
+#include<memory>
 
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -23,31 +24,48 @@ int main(){
     CameraInput cameraInput;
     Renderer renderer;
     MenuBar menuBar;
-    //////////TESTING MODELS
-    Model robot;
+   // std::unique_ptr<Model> activeModel; ---temporay commment remove next line after test
+   std::unique_ptr<Model> activeModel = std::make_unique<Model>();
+    // //////////TESTING MODELS
+    // Model robot;
     
-    robot.SetName("Jeremy");
+    // robot.SetName("Jeremy");
     
+    // auto box = std::make_unique<BoxPart>();
+    
+    // box->SetLength(8.0f);
+    // box->SetWidth(8.0f);
+    // box->SetHeight(4.0f);
+    // box->SetMass(10.0f);
+    
+    // robot.AddPart(std::move(box));
+    
+    // std::cout << "Model: "
+    //           << robot.GetName() << '\n';
+    
+    // std::cout << "Parts: "
+    //           << robot.GetPartCount() << '\n';
+    
+    // std::cout << "Mass: "
+    //           << robot.GetTotalMass() << " kg\n";
+    
+    // std::cout << "Volume: "
+    //           << robot.GetTotalVolume() << " m^3\n";
+    // /////////////////////////////////////////////////////////OTHER model
     auto box = std::make_unique<BoxPart>();
     
-    box->SetLength(8.0f);
-    box->SetWidth(8.0f);
-    box->SetHeight(4.0f);
-    box->SetMass(10.0f);
+    box->SetName("base_link");
     
-    robot.AddPart(std::move(box));
+    box->SetLength(1.0f);
+    box->SetWidth(1.0f);
+    box->SetHeight(1.0f);
     
-    std::cout << "Model: "
-              << robot.GetName() << '\n';
+    // Raise the box so it sits on the grid
+    box->SetPosition(glm::vec3(0.0f, 0.5f, 0.0f));
     
-    std::cout << "Parts: "
-              << robot.GetPartCount() << '\n';
+    box->SetColor(glm::vec3(0.2f, 0.5f, 1.0f));
     
-    std::cout << "Mass: "
-              << robot.GetTotalMass() << " kg\n";
-    
-    std::cout << "Volume: "
-              << robot.GetTotalVolume() << " m^3\n";
+    activeModel->AddPart(std::move(box));
     //////////////////////////////////////////////////////////////END OF TEST
 
     if(!glfwInit()){
@@ -91,33 +109,47 @@ int main(){
 
         renderer.DrawGrid(viewProj);
         renderer.DrawAxes(viewProj);
+        ////////////Part stuff
+        if(activeModel){
+            renderer.DrawModel(*activeModel, viewProj);
+        }
+        /////////////////
         // Dear imGui
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
         menuBar.Draw();
+        if(menuBar.newProjectRequested){activeModel = std::make_unique<Model>();}
+        ImGui::Begin("Project Information");
+        
+        if (activeModel){
+            ImGui::Text("Model: %s",activeModel->GetName().c_str());
+        
+            ImGui::Text("Parts: %zu",activeModel->GetPartCount());
+        }else{
+            ImGui::Text("No project opened.");
+        }
+        
+        ImGui::End();
         // TEST to see if  draw works
-        if (menuBar.showHierarchy)
-        {
+        if (menuBar.showHierarchy){
             ImGui::Begin("Hierarchy");
             ImGui::Text("Scene objects will appear here.");
             ImGui::End();
         }
         
-        if (menuBar.showProperties)
-        {
+        if (menuBar.showProperties){
             ImGui::Begin("Properties");
             ImGui::Text("Selected part properties will appear here.");
             ImGui::End();
         }
         
-        if (menuBar.showSettings)
-        {
+        if (menuBar.showSettings){
             ImGui::Begin("Editor Settings");
             ImGui::Text("Camera sensitivity and display settings.");
             ImGui::End();
         }
-        ////////////////////////////////
+        ////////////////////////////////ImGui Frame
         ImGui::Begin("JellyFish");
         ImGui::Text("Welcome to JellyFish");
         ImGui::Text("ROS2 Assembly Studio");

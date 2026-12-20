@@ -7,6 +7,7 @@
 #include <memory>
 class Camera;
 class Shader;
+class Model;
 class Renderer{
     public:
         // void draw();
@@ -16,6 +17,7 @@ class Renderer{
         void Shutdown();
         void DrawGrid(const glm::mat4& viewProj);
         void DrawAxes(const glm::mat4& viewProj);
+        void DrawModel(const Model& model, const glm::mat4& viewProj);
 
     private:
 
@@ -26,4 +28,8 @@ class Renderer{
         GLsizei m_gridVertexCount{};
         GLsizei m_axesVertexCount{};
 //GLint m_Viewprojloc = -1;
+        std::unique_ptr<Shader> m_partShader;
+        GLuint m_cubeVAO{};
+        GLuint m_cubeVBO{};
+        GLuint m_cubeEBO{};
 };

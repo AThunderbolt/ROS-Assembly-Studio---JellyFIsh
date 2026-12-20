@@ -1,0 +1,134 @@
+During this development milestone, I focused on implementing the first visual representation of a robot component within JellyFish / ROS2 Assembly Studio
+
+Previously, JellyFish could store geometric properties and perform calculations, but it could not visually display the corresponding robot components.
+
+The goal of this milestone was to successfully render a predefined box using the data stored within a BoxPart object.
+
+
+
+------------
+Before implementing mesh rendering, I reviewed the existing Renderer and Shader classes looking for if they both support vec3 and mat4...
+
+The application already contained much of the necessary OpenGL infrastructure, including:
+
+Vertex Array Objects (VAOs)
+Vertex Buffer Objects (VBOs)
+Shader compilation and management
+Transformation matrices
+GPU resource management
+Grid and axis rendering
+
+Rather than replacing the existing renderer, I decided to extend its functionality.
+
+This allowed me to preserve the existing camera and rendering systems while introducing support for solid geometric objects.
+
+
+--Implententing Cube Geometry
+I implemented the geometry required to render a three-dimensional cube.
+
+The cube uses:
+
+8 unique position vertices
+12 triangles
+36 vertex indices
+6 faces
+
+I introduced an Element Buffer Object (EBO) to support indexed rendering.
+
+Instead of generating separate geometry for every BoxPart, I implemented a reusable unit cube.
+
+Each BoxPart can use this geometry with different transformations to represent its individual dimensions.
+
+This provides the foundation for rendering multiple boxes without unnecessarily duplicating their underlying geometry.
+
+----------
+I implemented a dedicated shader for rendering robot components.
+
+The shader receives transformation and color information from the Renderer.
+
+This allows BoxPart objects to use their stored properties when being displayed.
+
+The implementation also required extending the existing Shader class with support for setting vec3 uniform values.
+
+This allows the application to pass color information directly to the GPU.
+
+The next objective was connecting the existing Model architecture to the rendering pipeline.
+
+I introduced a DrawModel() function responsible for accessing parts stored within the active Model.
+
+The function identifies supported geometric types and applies their corresponding transformations.
+
+These transformations include:
+
+Position
+Rotation
+Length
+Width
+Height
+
+The geometry is transformed using the Model, View, and Projection matrices.
+
+This allows BoxPart objects to appear within the existing 3D environment while remaining compatible with the orbital camera.
+
+For the initial implementation, BoxPart is the supported geometry type.
+
+
+
+
+
+
+
+
+During implementation, I encountered several issues.
+
+Issue 1: Application failing to launch
+
+The application initially failed to open after introducing temporary BoxPart testing code.
+
+I discovered that the active Model pointer had not been initialized before attempting to add a part.
+
+After correcting the initialization, the application launched successfully.
+
+Issue 2: BoxPart not appearing
+
+Although the application launched and the Project Information window displayed one part, the cube was not visible.
+
+The Model successfully stored the BoxPart, indicating that the problem was likely within the rendering pipeline.
+
+After reviewing the cube's OpenGL initialization, I discovered that I had configured the vertex attributes but had forgotten to enable the position attribute.
+
+The missing instruction was:
+
+glEnableVertexAttribArray(0);
+
+
+--after the fix i was able to render a cube within jellyfish.
+
+
+
+
+
+JellyFish/
+│
+├── include/
+│   ├── core/
+│   │   ├── Model.h -implented 
+│   │   └── Scene.h
+│   │
+│   └── parts/
+│       ├── Part.h  -implented  wokring on the .cpp(Now) -------------Now renders
+│       ├── BoxPart.h -implented  -implented  wokring on the .cpp(Now) ------now can 3d render
+│       ├── CylinderPart.h   -implented  (later)
+│       ├── SpherePart.h   -implented   (later)
+│       ├── WheelPart.h   -implented    (later)
+│       ├── Face.h       -implented     (later)
+│       └── Joint.h     -implented      (later)
+│
+└── src/
+    ├── core/
+    └── parts/ now implementing 
+    
+future rendering classes {Mesh<--current developement, Material, Texture, RenderPass}
+
+
+Current developement focus on a 3d mesh rendering system,
