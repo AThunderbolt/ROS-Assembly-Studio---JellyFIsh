@@ -1,0 +1,167 @@
+Milestone 5: Interactive Robot Component Editing and Creation
+
+Project: JellyFish / ROS2 Assembly Studio
+Status: Completed and Successfully Tested
+Previous Milestone: First 3D Robot Part Rendering
+
+1. Development Overview
+
+Following the successful implementation of JellyFish's first rendered robot component, I began developing the systems necessary to make robot parts interactive.
+
+Previously, JellyFish could display a BoxPart within the 3D workspace, but users could not select or modify components through the graphical interface.
+
+The objective of this milestone was to establish communication between the existing Model, Part, Renderer, and Dear ImGui systems.
+
+This would allow users to create robot components, select them, modify their properties, and observe the changes within the 3D workspace
+
+
+
+
+
+2. Reviewing the Existing Project Architecture
+
+Before continuing development, I reviewed the project's existing source code to better understand how the different systems interacted.
+
+I examined the rendering system, core robotics classes, and GUI architecture.(fi)
+
+This review helped identify existing functionality that could be reused rather than replaced.
+
+I also identified several issues within the project.
+
+Corrections completed:
+
+Corrected OpenGL resource cleanup for the cube's Vertex Buffer Object.
+Corrected the HierarchyPanel class naming. (function "Renderer::Shutdown")
+
+Other issues, including incomplete joint definitions and camera input conflicts with Dear ImGui, were intentionally postponed until their corresponding systems are developed.
+ 
+This review helped establish a more consistent development direction while preserving the existing architecture.
+
+
+
+MAJOR:
+
+3. Implementing EditorState
+I began by implementing the EditorState structure.
+
+EditorState is responsible for tracking the currently selected robot component.
+
+The implementation uses a pointer to reference the selected Part without taking ownership of it.
+
+The Model continues to manage ownership of all robot components.
+
+This allows the different GUI panels to communicate through a shared selection state.
+
+I also implemented selection clearing when a new project is created, preventing references to components belonging to a previous Model.
+
+
+4. Implementing HierarchyPanel
+
+The next objective was connecting the Hierarchy panel to the active Model.
+
+Previously, the Hierarchy panel contained only placeholder text.
+
+I implemented functionality allowing the panel to access the parts stored within the Model and display their names.
+
+Users can now select individual robot components directly from the hierarchy.
+
+The selected component is stored within EditorState and becomes available to other editor systems.
+
+Successfully tested:
+
+Displaying the active Model name.
+Listing existing robot components.
+Selecting individual parts.
+Highlighting the selected component.
+Updating EditorState.
+Clearing selection when a new project is created.
+
+This completed Checkpoint 5.1.
+
+5. Implementing PropertiesPanel
+
+After successfully implementing part selection, I began connecting the Properties panel to EditorState.
+
+The objective was to allow users to modify the actual properties stored within selected Part objects.
+
+I implemented editable controls for:
+
+General properties
+
+Name
+Position
+Rotation
+Mass
+Color
+
+BoxPart-specific properties
+
+Length
+Width
+Height
+
+I also added read-only information displaying automatically calculated geometric properties, including volume and face count.
+
+The Properties panel uses the existing getters and setters defined within the Part and BoxPart classes.
+
+This preserves the separation between the graphical interface and the underlying robotics data.
+
+6. Live Geometry Editing
+
+One of the most significant achievements during this milestone was implementing live geometry editing.
+
+The Renderer already accessed the dimensions, position, rotation, and color stored within each BoxPart.
+
+Because the Properties panel modifies those same values, the Renderer can display the updated geometry during subsequent frames.
+
+This allows users to change a component's dimensions without manually reconstructing its mesh.
+
+For example, modifying the length of a BoxPart changes the scaling transformation applied to its reusable cube geometry.
+
+Successfully tested:
+
+Changing dimensions.
+Moving components.
+Rotating components.
+Changing colors.
+Modifying mass.
+Updating calculated volume.
+Renaming components.
+
+This completed Checkpoint 5.2.
+
+7. Implementing GUI-Based Part Creation
+
+After successfully implementing live property editing, I focused on removing the temporary hardcoded BoxPart creation used during previous development.
+
+The goal was to allow users to create robot components directly through the interface.
+
+I expanded the existing MenuBar by introducing an Add menu.
+
+The menu currently supports creating BoxPart objects.
+
+When the user selects Add → Box, JellyFish creates a new BoxPart and transfers ownership to the active Model.
+
+The Renderer then displays the newly created component, while the Hierarchy panel updates to include it.
+
+This functionality allows multiple BoxPart objects to exist within the same robot assembly.
+
+I also introduced automatic selection of newly created parts so users can immediately modify their properties.
+
+
+STATUS:
+
+
+
+Checkpoint      	Milestone                   	Status
+1	        OpenGL Window & Shader System	    ✅ Complete
+2	        Grid, Axes & Orbital Camera     	✅ Complete
+3	        Dear ImGui & Menu System        	✅ Complete
+4	        Part Architecture & First 3D Mesh	✅ Complete
+5.1	        Hierarchy & Part Selection	        ✅ Complete
+5.2	        Live Property Editing	            ✅ Complete
+5.3	        GUI-Based Part Creation	            ✅ Complete
+6       	Cylinder & Sphere Rendering	        🔄 Next
+7       	Face Attachment & Basic Joints     	⬜ Planned
+8       	Xacro Generation & Export	         ⬜ Planned
+9       	ROS2 Validation & First Demo        	⬜ Planned   
