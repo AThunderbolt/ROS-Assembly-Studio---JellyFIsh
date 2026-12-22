@@ -7,6 +7,7 @@ class MenuBar{
         bool showSettings = false;
 
         bool newProjectRequested = false;
+        bool addBoxRequested = false;
         
         void Draw();
 };

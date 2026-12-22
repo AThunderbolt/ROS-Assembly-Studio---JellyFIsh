@@ -192,8 +192,8 @@ void Renderer::Shutdown() {
     glDeleteBuffers(1, &m_axesVBO);
     ///////////////////////////////////part stuff
     glDeleteVertexArrays(1, &m_cubeVAO);
-    glDeleteVertexArrays(1, &m_cubeVBO);
-    glDeleteBuffers(1,&m_cubeEBO);
+    glDeleteBuffers(1, &m_cubeVBO);
+    glDeleteBuffers(1, &m_cubeEBO);
     m_partShader.reset();
     m_cubeVAO = 0;
     m_cubeVBO = 0;

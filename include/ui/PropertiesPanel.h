@@ -1,6 +1,7 @@
 #pragma once
+struct EditorState;
 
 class PropertiesPanel{
     public:
-    void Draw();
+    void Draw(EditorState& state);
 };

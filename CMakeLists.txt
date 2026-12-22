@@ -20,6 +20,7 @@ src/parts/Part.cpp
 src/parts/BoxPart.cpp
 
 src/ui/EditorSettings.cpp
+src/ui/EditorState.cpp
 src/ui/FilePanel.cpp
 src/ui/HierarchyPanel.cpp
 src/ui/MenuBar.cpp

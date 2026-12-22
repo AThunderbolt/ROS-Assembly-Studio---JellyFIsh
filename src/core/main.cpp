@@ -1,8 +1,11 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
+
 #include <iostream>
 #include<memory>
+#include<string>
+#include<utility>
 
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
@@ -13,6 +16,9 @@
 #include "Renderer.h"
 #include "CameraInput.h"
 #include "MenuBar.h"
+#include "EditorState.h"
+#include "HierarchyPanel.h"
+#include "PropertiesPanel.h"
 
 #include "Model.h"
 #include "BoxPart.h"
@@ -23,9 +29,13 @@ int main(){
     Camera camera;
     CameraInput cameraInput;
     Renderer renderer;
+    
     MenuBar menuBar;
-   // std::unique_ptr<Model> activeModel; ---temporay commment remove next line after test
-   std::unique_ptr<Model> activeModel = std::make_unique<Model>();
+    EditorState editorState;
+    HierarchyPanel hierarchyPanel;
+    PropertiesPanel propertiesPanel;
+    std::unique_ptr<Model> activeModel; //---temporay commment remove next line after test
+   //std::unique_ptr<Model> activeModel = std::make_unique<Model>(); -- changing back to top line ^
     // //////////TESTING MODELS
     // Model robot;
     
@@ -51,21 +61,21 @@ int main(){
     
     // std::cout << "Volume: "
     //           << robot.GetTotalVolume() << " m^3\n";
-    // /////////////////////////////////////////////////////////OTHER model
-    auto box = std::make_unique<BoxPart>();
+    // /////////////////////////////////////////////////////////OTHER model/test block
+    // auto box = std::make_unique<BoxPart>();
     
-    box->SetName("base_link");
+    // box->SetName("base_link");
     
-    box->SetLength(1.0f);
-    box->SetWidth(1.0f);
-    box->SetHeight(1.0f);
+    // box->SetLength(1.0f);
+    // box->SetWidth(1.0f);
+    // box->SetHeight(1.0f);
     
-    // Raise the box so it sits on the grid
-    box->SetPosition(glm::vec3(0.0f, 0.5f, 0.0f));
+    // // Raise the box so it sits on the grid
+    // box->SetPosition(glm::vec3(0.0f, 0.5f, 0.0f));
     
-    box->SetColor(glm::vec3(0.2f, 0.5f, 1.0f));
+    // box->SetColor(glm::vec3(0.2f, 0.5f, 1.0f));
     
-    activeModel->AddPart(std::move(box));
+    // activeModel->AddPart(std::move(box));
     //////////////////////////////////////////////////////////////END OF TEST
 
     if(!glfwInit()){
@@ -119,7 +129,26 @@ int main(){
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
         menuBar.Draw();
-        if(menuBar.newProjectRequested){activeModel = std::make_unique<Model>();}
+        // if(menuBar.newProjectRequested){activeModel = std::make_unique<Model>();} -- this line is being update to the next statement to implenent editorstate.h
+        if(menuBar.newProjectRequested){
+            editorState.selectedPart = nullptr;
+            activeModel = std::make_unique<Model>();
+        }
+        ///
+        if(menuBar.addBoxRequested && activeModel){
+            auto box = std::make_unique<BoxPart>();
+            box->SetName("Box_" + std::to_string(activeModel->GetPartCount() + 1));
+            box->SetLength(1.0f);
+            box->SetWidth(1.0f);
+            box->SetHeight(1.0f);
+
+            box->SetPosition(glm::vec3(0.0f,0.5f,0.0f));
+            box->SetColor(glm::vec3(0.2f,0.5f,1.0f));
+//activeModel->AddPart(std::move(box));
+            Part* newPart = box.get();
+            activeModel->AddPart(std::move(box));
+            editorState.selectedPart = newPart;
+        }
         ImGui::Begin("Project Information");
         
         if (activeModel){
@@ -132,16 +161,35 @@ int main(){
         
         ImGui::End();
         // TEST to see if  draw works
-        if (menuBar.showHierarchy){
-            ImGui::Begin("Hierarchy");
-            ImGui::Text("Scene objects will appear here.");
-            ImGui::End();
+        // if (menuBar.showHierarchy){ -- this block replace with the following block
+        //     ImGui::Begin("Hierarchy");
+        //     ImGui::Text("Scene objects will appear here.");
+        //     ImGui::End();
+        // }
+        if(menuBar.showHierarchy){
+            hierarchyPanel.Draw(activeModel.get(),editorState);
         }
         
-        if (menuBar.showProperties){
-            ImGui::Begin("Properties");
-            ImGui::Text("Selected part properties will appear here.");
-            ImGui::End();
+        // if (menuBar.showProperties){ -- this block also getting replace to support slecection part __TEMPORARY__
+        //     ImGui::Begin("Properties");
+        //     ImGui::Text("Selected part properties will appear here.");
+        //     ImGui::End();
+        // }
+        // /////////////////////Temporty block
+        // if(menuBar.showProperties){
+        //     ImGui::Begin("Properties");
+        //     if(editorState.selectedPart){
+        //         ImGui::Text("Selected Part: %s", editorState.selectedPart->GetName().c_str());
+        //         ImGui::Text("Shape: %s", editorState.selectedPart->GetShapeName().c_str());
+        // // 
+        //     }else{
+        //         ImGui::Text("No part Selected.");
+        //     }
+        //     ImGui::End();
+        //  }
+        // ///////////////////////////////////////////
+        if(menuBar.showProperties){
+            propertiesPanel.Draw(editorState);
         }
         
         if (menuBar.showSettings){

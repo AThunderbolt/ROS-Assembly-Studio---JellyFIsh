@@ -1,6 +1,9 @@
 #pragma once
 
-class HierarchyPanelpublic{
+class Model;
+struct EditorState;
+
+class HierarchyPanel{
     public:
-    void Draw();
+    void Draw(Model* model, EditorState& state);
 };

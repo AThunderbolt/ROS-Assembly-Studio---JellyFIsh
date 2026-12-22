@@ -3,7 +3,15 @@
 
 void MenuBar::Draw(){
     newProjectRequested = false;
+    addBoxRequested = false;
+    //add bar
     if(ImGui::BeginMainMenuBar()){
+        if(ImGui::BeginMenu("add")){
+            if(ImGui::MenuItem("Box")){
+                addBoxRequested = true;
+            }
+            ImGui::EndMenu();
+        }
         //file
         if(ImGui::BeginMenu("File")){
             if (ImGui::MenuItem("New Project")){newProjectRequested = true;}

@@ -1,4 +1,10 @@
+# pragma once
 
+class Part;
+
+struct EditorState{
+    Part* selectedPart = nullptr;
+};
 
 
 
